@@ -23,7 +23,8 @@ export function ListPage({ cards, tier, storeLabel, onNavigate, onRemove }: Prop
 
   const askRemove = (card: Card) => {
     const date = localDateParts(card.createdAt).date
-    if (window.confirm(`删除 ${date} 这张卡？对应的文件会从文件夹里删掉，无法撤销。`)) {
+    const tail = tier === 'fsa-dir' ? '对应的文件会从文件夹里删掉' : '这张记录会从本机浏览器里删掉'
+    if (window.confirm(`删除 ${date} 这张卡？${tail}，无法撤销。`)) {
       void onRemove(card.id)
     }
   }
