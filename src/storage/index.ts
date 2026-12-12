@@ -13,14 +13,22 @@ export type Capabilities = {
   opfs: boolean
   /** 桌面 Chromium 上，授权可以跨会话记住 */
   persistentHandle: boolean
+  /** 用 file:// 双击打开的单文件版。此时 OPFS 必然抛 SecurityError，只能走 IndexedDB */
+  isLocalFile: boolean
   preferred: StoreTier
 }
 
 export function detectCapabilities(): Capabilities {
   const hasWindow = typeof window !== 'undefined'
-  const fsaDir = hasWindow && typeof window.showDirectoryPicker === 'function'
+  const isLocalFile = hasWindow && window.location.protocol === 'file:'
+  // file:// 下 showDirectoryPicker 虽然存在，但授权行为各版本不一致，
+  // 不作为默认路径，交给用户主动选择。
+  const fsaDir = hasWindow && !isLocalFile && typeof window.showDirectoryPicker === 'function'
+  // 已实测：file:// 下 OPFS 的 getDirectory() 抛 SecurityError，必须排除。
   const opfs =
-    typeof navigator !== 'undefined' && typeof navigator.storage?.getDirectory === 'function'
+    !isLocalFile &&
+    typeof navigator !== 'undefined' &&
+    typeof navigator.storage?.getDirectory === 'function'
   // Chrome 122+ 才支持「每次访问都允许」，用 userAgent 粗判不足以支撑承诺，
   // 这里只在桌面 Chromium 上给 true，具体仍以运行时 queryPermission 结果为准。
   const isDesktopChromium = fsaDir && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
@@ -29,7 +37,8 @@ export function detectCapabilities(): Capabilities {
     fsaDir,
     opfs,
     persistentHandle: isDesktopChromium,
-    preferred: fsaDir ? 'fsa-dir' : opfs ? 'opfs' : 'idb',
+    isLocalFile,
+    preferred: isLocalFile ? 'idb' : fsaDir ? 'fsa-dir' : opfs ? 'opfs' : 'idb',
   }
 }
 
