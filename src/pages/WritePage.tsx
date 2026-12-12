@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { FiveBox } from '../components/FiveBox'
 import { BOXES, EMPTY_DRAFT, cardFromDraft, draftHasContent, type BoxKey, type Card, type Draft } from '../model/card'
 import { navigate } from '../lib/router'
+import { detectCapabilities } from '../storage'
 
 const DRAFT_KEY = 'reframe-cards:draft'
 
@@ -91,7 +92,9 @@ export function WritePage({ onSave }: Props) {
       </div>
 
       <p className="write-note">
-        保存后，磁盘上会多一个 .md 文件。草稿也会暂存在这台浏览器里，直到你保存或清空。
+        {detectCapabilities().isLocalFile
+          ? '保存后，这张卡会存在这台电脑的浏览器里。你可以随时在「数据」页导出成 Markdown 带走。'
+          : '保存后，磁盘上会多一个 .md 文件。草稿也会暂存在这台浏览器里，直到你保存或清空。'}
       </p>
     </section>
   )
