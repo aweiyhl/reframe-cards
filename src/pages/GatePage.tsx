@@ -12,7 +12,17 @@ type Props = {
   onWelcome: () => void
 }
 
-function storageCopy(tier: StoreTier): { title: string; body: string; action: string } {
+function storageCopy(
+  tier: StoreTier,
+  isLocalFile: boolean,
+): { title: string; body: string; action: string } {
+  if (isLocalFile) {
+    return {
+      title: '你打开的是单文件版，记录存在这台电脑的浏览器里',
+      body: '双击打开的单文件版受浏览器安全限制，不能直接往硬盘写文件，所以记录存在浏览器本地数据库里。它不会离开这台设备，也不会联网。随时可以在「数据」页把记录导出成 Markdown 或 JSON 取走。',
+      action: '开始写第一张',
+    }
+  }
   switch (tier) {
     case 'fsa-dir':
       return {
@@ -36,7 +46,7 @@ function storageCopy(tier: StoreTier): { title: string; body: string; action: st
 }
 
 export function GatePage({ caps, status, tier, ready, onActivate, onWelcome }: Props) {
-  const copy = storageCopy(tier)
+  const copy = storageCopy(tier, caps.isLocalFile)
   const needsGesture = status.state === 'needs-gesture'
 
   return (
@@ -62,8 +72,12 @@ export function GatePage({ caps, status, tier, ready, onActivate, onWelcome }: P
         </div>
         <div className="step">
           <span className="step-num">02</span>
-          <h3>存成一个文件</h3>
-          <p>一张卡就是一个 .md。你能用任何编辑器打开，也能随时拷走。</p>
+          <h3>{caps.isLocalFile ? '存进清单' : '存成一个文件'}</h3>
+          <p>
+            {caps.isLocalFile
+              ? '卡片保存在本机浏览器里，随时能在「数据」页导出成 Markdown 或 JSON。'
+              : '一张卡就是一个 .md。你能用任何编辑器打开，也能随时拷走。'}
+          </p>
         </div>
         <div className="step">
           <span className="step-num">03</span>
@@ -85,11 +99,13 @@ export function GatePage({ caps, status, tier, ready, onActivate, onWelcome }: P
           {ready ? '明白，开始写第一张' : copy.action}
         </button>
         <p className="gate-note">
-          {caps.persistentHandle
-            ? '桌面版 Chrome / Edge 会记住这个文件夹，下次打开不用再选。'
-            : caps.fsaDir
-              ? '手机上浏览器不会记住这个文件夹，每次需要重新授权一次。'
-              : '你可以随时用「数据」页把全部记录导出成一个 JSON 文件。'}
+          {caps.isLocalFile
+            ? '这个单文件不会联网。你可以随时用「数据」页把全部记录导出带走。'
+            : caps.persistentHandle
+              ? '桌面版 Chrome / Edge 会记住这个文件夹，下次打开不用再选。'
+              : caps.fsaDir
+                ? '手机上浏览器不会记住这个文件夹，每次需要重新授权一次。'
+                : '你可以随时用「数据」页把全部记录导出成一个 JSON 文件。'}
         </p>
       </section>
 
