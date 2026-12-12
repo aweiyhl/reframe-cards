@@ -280,9 +280,52 @@ function scanExternalAssets() {
 /* -------------------------------------------------------------------------- */
 
 checkDependencies()
+/* -------------------------------------------------------------------------- */
+/* 5. 单文件版                                                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * 仓库根目录的 reframe-cards.html 是给「下载 zip 解压后双击」用的单文件版。
+ * 它内联了全部 JS 与 CSS，所以必须保证：没有任何外部资源引用，也没有网络原语。
+ * 这个文件不在 dist/ 里，上面的产物扫描覆盖不到，单独查一遍。
+ */
+function scanSingleFile() {
+  const single = join(ROOT, 'reframe-cards.html')
+  if (!existsSync(single)) {
+    note('未找到 reframe-cards.html，跳过单文件检查（先跑 npm run build:single）')
+    return
+  }
+
+  const text = readFileSync(single, 'utf8')
+
+  const forbidden = [
+    { re: /<script[^>]+src=/i, what: '外链脚本' },
+    { re: /<link[^>]+stylesheet/i, what: '外链样式' },
+    { re: /<link[^>]+href=["']?http/i, what: '外链 link' },
+    { re: /<img[^>]+src=["']?http/i, what: '外链图片' },
+    { re: /<iframe/i, what: 'iframe' },
+    { re: /@import\s+url/i, what: 'CSS @import' },
+    { re: /url\(\s*["']?https?:/i, what: 'CSS 远程 url()' },
+  ]
+  for (const { re, what } of forbidden) {
+    if (re.test(text)) fail(`reframe-cards.html 里存在${what}`)
+  }
+
+  if (FETCH_PATTERN.test(text)) fail('reframe-cards.html 里出现 fetch() 调用')
+
+  // 强制项：免责与求助入口必须在这个文件里，不能因为换打包方式就丢
+  if (!text.includes('不提供心理诊断') && !text.includes('不提供诊断')) {
+    fail('reframe-cards.html 缺少免责声明文案')
+  }
+  if (!text.includes('12356')) fail('reframe-cards.html 缺少 12356 求助入口')
+
+  note(`单文件检查：reframe-cards.html ${(text.length / 1024).toFixed(1)} KB，外部资源 0，免责与 12356 均在`)
+}
+
 scanSource()
 scanDist()
 scanExternalAssets()
+scanSingleFile()
 
 console.log('\n零网络检查')
 console.log('─'.repeat(52))
