@@ -20,6 +20,32 @@
   <body>
     <div id="root"></div>
     <noscript>这个工具需要 JavaScript 才能运行。它不会联网，也不会把你的记录发到任何地方。请启用 JavaScript 后重新打开。</noscript>
+    <!--
+      用 file:// 双击打开时，浏览器会以 CORS 拦截 ES 模块与样式表，页面会是空白。
+      下面这段是普通脚本，先于模块执行，把空白换成说明，避免使用者以为文件损坏。
+    -->
+    <!-- FILE_PROTOCOL_NOTICE_START 单文件构建时会整段删除 -->
+    <script>
+      (function () {
+        if (location.protocol !== 'file:') return
+        var root = document.getElementById('root')
+        if (!root) return
+        document.documentElement.style.background = '#F7F4EE'
+        root.innerHTML =
+          '<div style="max-width:640px;margin:12vh auto;padding:0 24px;font:16px/1.75 -apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;color:#14253F">' +
+          '<h1 style="font-size:22px;line-height:1.4;margin:0 0 16px">这个页面不能直接双击打开</h1>' +
+          '<p style="margin:0 0 16px">你现在是用 <code>file://</code> 打开本地文件。浏览器出于安全策略，会拦截这种方式下的模块脚本和样式表，所以页面是空白的。文件没有损坏。</p>' +
+          '<p style="margin:0 0 10px;font-weight:600">三种能用的方式，任选一种：</p>' +
+          '<ol style="margin:0 0 20px;padding-left:22px">' +
+          '<li style="margin-bottom:10px">打开在线演示地址，不用安装任何东西，地址写在项目的 README 里</li>' +
+          '<li style="margin-bottom:10px">在解压后的目录里执行 <code>node scripts/serve.mjs</code>，然后打开 <code>http://localhost:5178</code></li>' +
+          '<li>没有 Node 的话，执行 <code>python -m http.server 5178 --directory dist</code>，再打开同一个地址</li>' +
+          '</ol>' +
+          '<p style="margin:0;color:#6B7480;font-size:14px">这个工具本身不发任何网络请求。上面两条命令只是在你本机起一个静态文件服务，记录仍然只存在你自己的设备上。</p>' +
+          '</div>'
+      })()
+    </script>
+    <!-- FILE_PROTOCOL_NOTICE_END -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
