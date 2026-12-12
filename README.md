@@ -2,6 +2,8 @@
 
 > 把脑子里那团想法拆成五格，写下来，七天后再看。
 
+[![verify](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml/badge.svg)](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml)
+
 MIT · 零网络请求 · 无账号 · 纯静态页 · 记录只存在你自己的设备上
 
 [English](./README.en.md)
@@ -26,12 +28,47 @@ MIT · 零网络请求 · 无账号 · 纯静态页 · 记录只存在你自己�
 
 ## 30 秒上手
 
-1. 用**桌面版 Chrome 或 Edge** 打开 [演示地址](https://reframe-cards.app.workbuddy.host/?sharecode=37UQA3Q66J)（手机端见下方「浏览器支持」）
-2. 点「选择一个文件夹」，选一个你平时放笔记的目录，授权给它
-3. 按五格写一张：情境、自动想法、支持证据、反对证据、替代想法。写不全没关系
-4. 保存。你的文件夹里会多出一个 `.md` 文件。七天后回到「清单」，点最上面那张卡
+### 方式一：下载 zip，解压，双击（最省事，不需要装任何东西）
 
-就这样。没有注册，没有同步，没有引导流程。
+1. 点右上角绿色 `Code` 按钮 → `Download ZIP`
+2. 解压，得到一个文件夹
+3. 找到文件夹里的 **`reframe-cards.html`**，双击打开
+4. 按五格写一张，保存。七天后打开「清单」，点最上面那张卡
+
+这个文件是单文件版，全部代码都打包在里面，打开时不会联网，也不会下载任何东西。
+
+记录存在这台电脑的浏览器里（IndexedDB）。想取走时，打开「数据」页导出成 Markdown 或 JSON。
+
+用 **Chrome 或 Edge** 打开。Firefox 和 Safari 也能用，但导出行为略有差别。
+
+### 方式二：直接打开在线演示
+
+[演示地址](https://aweiyhs.github.io/reframe-cards/)
+
+演示地址多一层能力：在桌面版 Chrome / Edge 上，你可以点「选择一个文件夹」，每张卡会直接存成磁盘上的 `.md` 文件，Obsidian、Typora 都能打开。
+
+### 方式三：从源码运行（开发者）
+
+```bash
+npm ci
+npm run dev                       # 开发模式
+npm run build:single              # 构建，并生成单文件 reframe-cards.html
+npm run serve                     # 起本地静态服务，打开 http://localhost:5178
+npm run verify                    # 零网络检查 + 数据往返检查
+```
+
+`npm run serve` 只读 `dist/`，不发任何外部请求。
+
+### 各方式对照
+
+| 方式 | 要装东西 | 记录存在哪 | 能不能直接得到 .md 文件 |
+|---|---|---|---|
+| 双击 `reframe-cards.html` | 不用 | 浏览器本地数据库 | 不能，用「数据」页导出 |
+| 在线演示（桌面 Chromium） | 不用 | 你选的文件夹 | 能，一张卡一个 `.md` |
+| 在线演示（手机 / 其他浏览器） | 不用 | 浏览器私有存储 | 不能，用「数据」页导出 |
+| 源码运行 | Node | 同在线演示，取决于浏览器 | 同在线演示 |
+
+**不要双击 `dist/index.html`。** 那是构建中间产物，用 `file://` 打开时浏览器会以 CORS 拦截模块脚本和样式表，页面会是空白。要双击就双击根目录的 `reframe-cards.html`。
 
 ---
 
