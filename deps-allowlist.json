@@ -1,0 +1,15 @@
+{
+  "_comment": "唯一允许出现在 package.json 的依赖清单。新增任何一项都需要修改此文件并在 PR 中说明理由，CI 会拦截未登记依赖。",
+  "_version": 1,
+  "dependencies": [
+    "react",
+    "react-dom"
+  ],
+  "devDependencies": [
+    "@types/react",
+    "@types/react-dom",
+    "@vitejs/plugin-react",
+    "typescript",
+    "vite"
+  ]
+}

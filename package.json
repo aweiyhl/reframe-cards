@@ -1,0 +1,28 @@
+{
+  "name": "reframe-cards",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "把脑子里那团想法拆成五格，写下来，七天后再看。Zero-network, no-account, local-file self-reflection tool.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:offline": "node scripts/check-offline.mjs",
+    "check:roundtrip": "node scripts/check-roundtrip.mjs",
+    "verify": "npm run check:offline && npm run check:roundtrip",
+    "test:all": "npm run build && npm run verify"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
