@@ -2,6 +2,8 @@
 
 > Turn that knot in your head into five boxes. Write it down. Look again in seven days.
 
+[![verify](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml/badge.svg)](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml)
+
 MIT · zero network requests · no account · static site · your records stay on your own device
 
 [中文](./README.md)
@@ -26,12 +28,45 @@ Full text in [DISCLAIMER.md](./DISCLAIMER.md).
 
 ## 30-second start
 
-1. Open the [demo](https://reframe-cards.app.workbuddy.host/?sharecode=37UQA3Q66J) in **desktop Chrome or Edge** (mobile support is described below)
-2. Click "Choose a folder" and pick a directory where you keep notes
-3. Fill the five boxes: situation, automatic thought, evidence for, evidence against, alternative thought. Partial is fine
-4. Save. A `.md` file appears in your folder. Seven days later, open the list and click the card at the top
+### Option 1: Download the zip, unzip, double-click (no install at all)
 
-That is the whole product. No signup, no sync, no onboarding flow.
+1. Click the green `Code` button, then `Download ZIP`
+2. Unzip it
+3. Find **`reframe-cards.html`** in the folder and double-click it
+4. Fill the five boxes and save. Seven days later, open the list and click the card at the top
+
+That file is a single-file build: all code is inlined, so opening it makes no network requests.
+
+Records live in this computer's browser (IndexedDB). To take them out, open the "Data" page and export Markdown or JSON.
+
+Use **Chrome or Edge**. Firefox and Safari work too, with slightly different export behavior.
+
+### Option 2: Open the online demo
+
+[demo](https://aweiyhs.github.io/reframe-cards/)
+
+The demo adds one capability: on desktop Chrome or Edge you can click "Choose a folder" and each card is written to disk as a `.md` file that Obsidian or Typora can open.
+
+### Option 3: Run from source (developers)
+
+```bash
+npm ci
+npm run dev                       # dev server
+npm run build:single              # build, and generate the single-file reframe-cards.html
+npm run serve                     # local static server at http://localhost:5178
+npm run verify                    # zero-network check + data round-trip check
+```
+
+### Which option gives you what
+
+| Option | Install needed | Records live in | Direct `.md` files |
+|---|---|---|---|
+| Double-click `reframe-cards.html` | None | Browser local database | No, export from the Data page |
+| Online demo (desktop Chromium) | None | The folder you pick | Yes, one `.md` per card |
+| Online demo (mobile / other browsers) | None | Browser private storage | No, export from the Data page |
+| Run from source | Node | Same as the demo | Same as the demo |
+
+**Do not double-click `dist/index.html`.** That is a build artifact; under `file://` browsers block its module scripts and stylesheets via CORS and the page renders blank. Double-click the `reframe-cards.html` in the repository root instead.
 
 ---
 
