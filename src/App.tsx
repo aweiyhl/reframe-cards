@@ -138,7 +138,10 @@ export default function App() {
             tier={tier}
             ready={status.state === 'ready'}
             onActivate={activate}
-            onWelcome={finishOnboarding}
+            onWelcome={() => {
+              finishOnboarding()
+              navigate('#/write')
+            }}
           />
         </main>
         <Footer />
