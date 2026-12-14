@@ -2,7 +2,7 @@
 
 > Turn that knot in your head into five boxes. Write it down. Look again in seven days.
 
-[![verify](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml/badge.svg)](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml)
+[![verify](https://github.com/aweiyhl/reframe-cards/actions/workflows/verify.yml/badge.svg)](https://github.com/aweiyhl/reframe-cards/actions/workflows/verify.yml)
 
 MIT · zero network requests · no account · static site · your records stay on your own device
 
@@ -43,7 +43,7 @@ Use **Chrome or Edge**. Firefox and Safari work too, with slightly different exp
 
 ### Option 2: Open the online demo
 
-[demo](https://aweiyhs.github.io/reframe-cards/)
+[demo](https://aweiyhl.github.io/reframe-cards/)
 
 The demo adds one capability: on desktop Chrome or Edge you can click "Choose a folder" and each card is written to disk as a `.md` file that Obsidian or Typora can open.
 
