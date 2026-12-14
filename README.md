@@ -2,7 +2,7 @@
 
 > 把脑子里那团想法拆成五格，写下来，七天后再看。
 
-[![verify](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml/badge.svg)](https://github.com/aweiyhs/reframe-cards/actions/workflows/verify.yml)
+[![verify](https://github.com/aweiyhl/reframe-cards/actions/workflows/verify.yml/badge.svg)](https://github.com/aweiyhl/reframe-cards/actions/workflows/verify.yml)
 
 MIT · 零网络请求 · 无账号 · 纯静态页 · 记录只存在你自己的设备上
 
@@ -43,7 +43,7 @@ MIT · 零网络请求 · 无账号 · 纯静态页 · 记录只存在你自己�
 
 ### 方式二：直接打开在线演示
 
-[演示地址](https://aweiyhs.github.io/reframe-cards/)
+[演示地址](https://aweiyhl.github.io/reframe-cards/)
 
 演示地址多一层能力：在桌面版 Chrome / Edge 上，你可以点「选择一个文件夹」，每张卡会直接存成磁盘上的 `.md` 文件，Obsidian、Typora 都能打开。
 
